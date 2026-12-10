@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MormorDagnys.Core/MormorDagnys.Core.csproj" />
+  <Project Path="MormorDagnys.Desktop/MormorDagnys.Desktop.csproj" />
+  <Project Path="MormorDagnys.Infrastructure/MormorDagnys.Infrastructure.csproj" />
+</Solution>
