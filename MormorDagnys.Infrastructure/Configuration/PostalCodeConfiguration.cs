@@ -10,7 +10,8 @@ public class PostalCodeConfiguration : IEntityTypeConfiguration<PostalCode>
     {
         builder.ToTable("postal_codes");
         
-        builder.Property(p => p.Id).HasColumnName("id");
+        builder.Property(p => p.Id)
+            .HasColumnName("id");
         
         builder.Property(p => p.ZipCode)
             .HasColumnName("postal_code")
@@ -21,7 +22,8 @@ public class PostalCodeConfiguration : IEntityTypeConfiguration<PostalCode>
         builder.Property(p => p.CityId)
             .HasColumnName("city_id");
         
-        builder.HasIndex(p => p.ZipCode).IsUnique();
+        builder.HasIndex(p => p.ZipCode)
+            .IsUnique();
 
         builder.HasOne(p => p.City)
             .WithMany()
