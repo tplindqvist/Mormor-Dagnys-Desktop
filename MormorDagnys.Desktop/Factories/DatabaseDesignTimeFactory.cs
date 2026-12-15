@@ -1,0 +1,24 @@
+using System.Reflection;
+using MormorDagnys.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
+
+namespace MormorDagnys.Desktop.Factories;
+
+public class DatabaseDesignTimeFactory : IDesignTimeDbContextFactory<MormorDagnysDbContext>
+{
+    public MormorDagnysDbContext CreateDbContext(string[] args)
+    {
+        var host = Host.CreateApplicationBuilder();
+        host.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
+
+        var connectionString = host.Configuration.GetConnectionString("pgsql");
+
+        var builder = new DbContextOptionsBuilder<MormorDagnysDbContext>();
+        builder.UseNpgsql(connectionString);
+
+        return new MormorDagnysDbContext(builder.Options);
+    }
+}
