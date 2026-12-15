@@ -8,12 +8,12 @@ public class PostalCodeConfiguration : IEntityTypeConfiguration<PostalCode>
 {
     public void Configure(EntityTypeBuilder<PostalCode> builder)
     {
-        builder.ToTable("postalcodes");
+        builder.ToTable("postal_codes");
         
         builder.Property(p => p.Id).HasColumnName("id");
         
         builder.Property(p => p.ZipCode)
-            .HasColumnName("postalcode")
+            .HasColumnName("postal_code")
             .HasMaxLength(5)
             .IsFixedLength()
             .IsRequired();

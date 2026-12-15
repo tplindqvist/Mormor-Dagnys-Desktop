@@ -10,15 +10,16 @@ public class AddressConfiguration : IEntityTypeConfiguration<Address>
     {
         builder.ToTable("addresses");
         
-        builder.Property(a => a.Id).HasColumnName("id");
+        builder.Property(a => a.Id)
+            .HasColumnName("id");
         
         builder.Property(a => a.AddressLine)
-            .HasColumnName("addressline")
+            .HasColumnName("address_line")
             .HasMaxLength(60)
             .IsRequired();
 
         builder.Property(a => a.PostalCodeId)
-            .HasColumnName("postalcode_id");
+            .HasColumnName("postal_code_id");
         
         builder.HasOne(a => a.PostalCode)
             .WithMany()
