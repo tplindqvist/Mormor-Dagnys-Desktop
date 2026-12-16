@@ -1,9 +1,15 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MormorDagnys.Desktop.Enums;
+using MormorDagnys.Desktop.Factories;
 
 namespace MormorDagnys.Desktop.ViewModels;
 
-public partial class MainViewModel : ViewModelBase
+public partial class MainViewModel(PageViewFactory pageViewFactory) : ViewModelBase
 {
     [ObservableProperty]
-    public partial string Greeting { get; set; } = "Welcome to Avalonia!";
+    public partial ViewModelBase CurrentView { get; set; } = pageViewFactory.LoadPageViewModel(PageViewsEnum.Home);
+    
+    [RelayCommand]
+    private void GoToHome() => CurrentView = pageViewFactory.LoadPageViewModel(PageViewsEnum.Home);
 }

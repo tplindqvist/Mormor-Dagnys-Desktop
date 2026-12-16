@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using MormorDagnys.Desktop.Helpers;
 using MormorDagnys.Desktop.ViewModels;
 using MormorDagnys.Desktop.Views;
 using MormorDagnys.Infrastructure.Data;
@@ -22,6 +23,7 @@ public partial class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         var collection = new ServiceCollection();
+        collection.AddServices();
 
         var builder = Host.CreateApplicationBuilder();
         builder.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
@@ -40,7 +42,7 @@ public partial class App : Application
         {
             desktop.MainWindow = new MainWindow
             {
-                DataContext = new MainViewModel(),
+                DataContext = serviceProvider.GetRequiredService<MainViewModel>(),
             };
         }
 
