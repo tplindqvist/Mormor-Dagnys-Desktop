@@ -1,0 +1,6 @@
+[
+  { "zipCode": "42211", "cityId": 1 },
+  { "zipCode": "41991", "cityId": 1 },
+  { "zipCode": "11122", "cityId": 2 },
+  { "zipCode": "33221", "cityId": 3 }
+]

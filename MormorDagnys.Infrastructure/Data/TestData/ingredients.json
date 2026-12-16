@@ -1,0 +1,11 @@
+[
+  { "name": "Vetemjöl", "sku": "VK-1001", "kgPrice": 9.50, "stock": 120, "supplierId": 1 },
+  { "name": "Rågmjöl", "sku": "VK-1002", "kgPrice": 11, "stock": 60, "supplierId": 1 },
+  { "name": "Smör", "sku": "MS-2001", "kgPrice": 89, "stock": 25, "supplierId": 2 },
+  { "name": "Mjölk", "sku": "MS-2002", "kgPrice": 12, "stock": 40, "supplierId": 2 },
+  { "name": "Ägg", "sku": "MS-2003", "kgPrice": 45, "stock": 15, "supplierId": 2 },
+  { "name": "Jäst", "sku": "MS-2004", "kgPrice": 60, "stock": 5, "supplierId": 2 },
+  { "name": "Strösocker", "sku": "SS-3001", "kgPrice": 14, "stock": 80, "supplierId": 3 },
+  { "name": "Kanel", "sku": "KB-4001", "kgPrice": 320, "stock": 3, "supplierId": 4 },
+  { "name": "Kardemumma", "sku": "KB-4002", "kgPrice": 450, "stock": 2, "supplierId": 4 }
+]

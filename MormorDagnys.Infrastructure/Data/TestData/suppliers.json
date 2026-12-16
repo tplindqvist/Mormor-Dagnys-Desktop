@@ -1,0 +1,6 @@
+[
+  { "name": "Korvbagarn AB", "contactPerson": "Anna Lind", "phone": "031-3131313", "email": "anna@mail.com", "addressId": 1 },
+  { "name": "Käpprätt AB", "contactPerson": "Erik Holm", "phone": "08-12212121", "email": "erik@mail.com", "addressId": 2 },
+  { "name": "Goda söta saker AB", "contactPerson": "Sara Ek", "phone": "040-223344", "email": "sara@mail.com", "addressId": 3 },
+  { "name": "Familjen Bengtsson AB", "contactPerson": "Johan Bengtsson", "phone": "031-1223321", "email": "johan@mail.com", "addressId": 4 }
+]
