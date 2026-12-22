@@ -12,4 +12,7 @@ public partial class MainViewModel(PageViewFactory pageViewFactory) : ViewModelB
     
     [RelayCommand]
     private void GoToHome() => CurrentView = pageViewFactory.LoadPageViewModel(PageViewsEnum.Home);
+    
+    [RelayCommand]
+    private void GoToSuppliers() => CurrentView = pageViewFactory.LoadPageViewModel(PageViewsEnum.Suppliers);
 }

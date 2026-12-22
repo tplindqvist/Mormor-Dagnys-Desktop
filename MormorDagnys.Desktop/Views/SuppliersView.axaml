@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:dto="clr-namespace:MormorDagnys.Desktop.DTOs"
+             xmlns:vm="clr-namespace:MormorDagnys.Desktop.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="MormorDagnys.Desktop.Views.SuppliersView"
+             x:DataType="vm:SuppliersViewModel">
+    <StackPanel>
+        <Border Classes="titleBar">
+            <TextBlock Text="Leverantörer" />
+        </Border>
+
+        <Border Classes="listHeader">
+            <Grid ColumnDefinitions="200,150,130,*">
+                <TextBlock Grid.Column="0" Text="Namn" />
+                <TextBlock Grid.Column="1" Text="Kontaktperson" />
+                <TextBlock Grid.Column="2" Text="Telefon" />
+                <TextBlock Grid.Column="3" Text="E-post" />
+            </Grid>
+        </Border>
+
+        <ItemsControl ItemsSource="{Binding Suppliers}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="dto:SupplierListDto">
+                    <Grid Classes="listRow" ColumnDefinitions="200,150,130,*">
+                        <TextBlock Grid.Column="0" Text="{Binding Name}" />
+                        <TextBlock Grid.Column="1" Text="{Binding ContactPerson}" />
+                        <TextBlock Grid.Column="2" Text="{Binding Phone}" />
+                        <TextBlock Grid.Column="3" Text="{Binding Email}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>
