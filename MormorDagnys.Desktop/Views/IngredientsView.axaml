@@ -12,8 +12,32 @@
             <TextBlock Text="Råvaror" />
         </Border>
 
+        <StackPanel IsVisible="{Binding IsEditing}">
+            <Grid ColumnDefinitions="150,300" RowDefinitions="Auto,Auto,Auto">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Råvara" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Pris/kg (kr)" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Leverantör" />
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding EditName}" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding EditKgPrice}" />
+                <ComboBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch"
+                          PlaceholderText="Välj leverantör"
+                          ItemsSource="{Binding Suppliers}"
+                          SelectedItem="{Binding SelectedSupplier}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="dto:SupplierListDto">
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Classes="formButtons">
+                <Button Classes="save" Content="Spara" Command="{Binding SaveIngredientCommand}" />
+                <Button Content="Avbryt" Command="{Binding CancelEditCommand}" />
+            </StackPanel>
+        </StackPanel>
+
         <Border Classes="listHeader">
-            <Grid ColumnDefinitions="180,110,110,110,*">
+            <Grid ColumnDefinitions="180,110,110,110,*,Auto">
                 <TextBlock Grid.Column="0" Text="Namn" />
                 <TextBlock Grid.Column="1" Text="Artikelnr" />
                 <TextBlock Grid.Column="2" Text="Pris/kg (kr)" />
@@ -25,12 +49,15 @@
         <ItemsControl ItemsSource="{Binding Ingredients}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="dto:IngredientListDto">
-                    <Grid Classes="listRow" ColumnDefinitions="180,110,110,110,*">
+                    <Grid Classes="listRow" ColumnDefinitions="180,110,110,110,*,Auto">
                         <TextBlock Grid.Column="0" Text="{Binding Name}" />
                         <TextBlock Grid.Column="1" Text="{Binding Sku}" />
                         <TextBlock Grid.Column="2" Text="{Binding KgPrice, StringFormat={}{0:N2}}" />
                         <TextBlock Grid.Column="3" Text="{Binding Stock, StringFormat={}{0:N2}}" />
                         <TextBlock Grid.Column="4" Text="{Binding SupplierName}" />
+                        <Button Grid.Column="5" Content="Ändra"
+                                Command="{Binding $parent[UserControl].((vm:IngredientsViewModel)DataContext).EditIngredientCommand}"
+                                CommandParameter="{Binding Id}" />
                     </Grid>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>

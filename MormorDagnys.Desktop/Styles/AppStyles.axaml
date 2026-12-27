@@ -74,6 +74,11 @@
         <Setter Property="Margin" Value="0,8,0,0" />
     </Style>
 
+    <!-- Knapprad i formulär -->
+    <Style Selector="StackPanel.formButtons > Button">
+        <Setter Property="Margin" Value="0,8,8,0" />
+    </Style>
+
     <!-- Dialogrutan (Ja/Nej eller OK) -->
     <Style Selector="Window.dialog">
         <Setter Property="Width" Value="340" />
