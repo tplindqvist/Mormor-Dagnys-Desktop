@@ -13,7 +13,7 @@
         </Border>
 
         <Border Classes="listHeader">
-            <Grid ColumnDefinitions="200,150,130,*">
+            <Grid ColumnDefinitions="200,150,130,*,Auto">
                 <TextBlock Grid.Column="0" Text="Namn" />
                 <TextBlock Grid.Column="1" Text="Kontaktperson" />
                 <TextBlock Grid.Column="2" Text="Telefon" />
@@ -24,11 +24,14 @@
         <ItemsControl ItemsSource="{Binding Suppliers}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="dto:SupplierListDto">
-                    <Grid Classes="listRow" ColumnDefinitions="200,150,130,*">
+                    <Grid Classes="listRow" ColumnDefinitions="200,150,130,*,Auto">
                         <TextBlock Grid.Column="0" Text="{Binding Name}" />
                         <TextBlock Grid.Column="1" Text="{Binding ContactPerson}" />
                         <TextBlock Grid.Column="2" Text="{Binding Phone}" />
                         <TextBlock Grid.Column="3" Text="{Binding Email}" />
+                        <Button Grid.Column="4" Content="Radera"
+                                Command="{Binding $parent[UserControl].((vm:SuppliersViewModel)DataContext).DeleteSupplierCommand}"
+                                CommandParameter="{Binding Id}" />
                     </Grid>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>

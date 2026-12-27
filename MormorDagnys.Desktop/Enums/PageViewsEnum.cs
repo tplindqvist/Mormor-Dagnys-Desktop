@@ -3,5 +3,8 @@ namespace MormorDagnys.Desktop.Enums;
 public enum PageViewsEnum
 {
     Home,
-    Suppliers
+    Suppliers,
+    AddSupplier,
+    Ingredients,
+    AddIngredient
 }

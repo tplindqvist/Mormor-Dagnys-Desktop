@@ -17,6 +17,12 @@
 
             <MenuItem Header="Leverantörer">
                 <MenuItem Header="Lista leverantörer" Command="{Binding GoToSuppliersCommand}" />
+                <MenuItem Header="Lägg till leverantör" Command="{Binding GoToAddSupplierCommand}" />
+            </MenuItem>
+
+            <MenuItem Header="Råvaror">
+                <MenuItem Header="Lista råvaror" Command="{Binding GoToIngredientsCommand}" />
+                <MenuItem Header="Lägg till råvara" Command="{Binding GoToAddIngredientCommand}" />
             </MenuItem>
 
         </Menu>

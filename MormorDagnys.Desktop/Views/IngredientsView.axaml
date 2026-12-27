@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:dto="clr-namespace:MormorDagnys.Desktop.DTOs"
+             xmlns:vm="clr-namespace:MormorDagnys.Desktop.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="MormorDagnys.Desktop.Views.IngredientsView"
+             x:DataType="vm:IngredientsViewModel">
+    <StackPanel>
+        <Border Classes="titleBar">
+            <TextBlock Text="Råvaror" />
+        </Border>
+
+        <Border Classes="listHeader">
+            <Grid ColumnDefinitions="180,110,110,110,*">
+                <TextBlock Grid.Column="0" Text="Namn" />
+                <TextBlock Grid.Column="1" Text="Artikelnr" />
+                <TextBlock Grid.Column="2" Text="Pris/kg (kr)" />
+                <TextBlock Grid.Column="3" Text="Lager (kg)" />
+                <TextBlock Grid.Column="4" Text="Leverantör" />
+            </Grid>
+        </Border>
+
+        <ItemsControl ItemsSource="{Binding Ingredients}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="dto:IngredientListDto">
+                    <Grid Classes="listRow" ColumnDefinitions="180,110,110,110,*">
+                        <TextBlock Grid.Column="0" Text="{Binding Name}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Sku}" />
+                        <TextBlock Grid.Column="2" Text="{Binding KgPrice, StringFormat={}{0:N2}}" />
+                        <TextBlock Grid.Column="3" Text="{Binding Stock, StringFormat={}{0:N2}}" />
+                        <TextBlock Grid.Column="4" Text="{Binding SupplierName}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>
