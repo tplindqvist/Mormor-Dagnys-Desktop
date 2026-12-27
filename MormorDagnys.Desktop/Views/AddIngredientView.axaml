@@ -17,8 +17,8 @@
             <TextBlock Grid.Row="2" Grid.Column="0" Text="Pris/kg (kr)" />
             <TextBlock Grid.Row="3" Grid.Column="0" Text="Lager (kg)" />
             <TextBlock Grid.Row="4" Grid.Column="0" Text="Leverantör" />
-            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Name}" />
-            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Sku}" />
+            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Name}" MaxLength="80" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Sku}" MaxLength="50" />
             <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding KgPrice}" />
             <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Stock}" />
             <ComboBox Grid.Row="4" Grid.Column="1" HorizontalAlignment="Stretch"

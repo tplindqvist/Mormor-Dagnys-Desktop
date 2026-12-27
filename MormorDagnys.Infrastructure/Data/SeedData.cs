@@ -4,11 +4,11 @@ using MormorDagnys.Core.Entities;
 
 namespace MormorDagnys.Infrastructure.Data;
 
-public class SeedData
+public static class SeedData
 {
     public static void AddData(MormorDagnysDbContext context)
     {
-        var jsonOptions = new JsonSerializerOptions()
+        var jsonOptions = new JsonSerializerOptions
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping

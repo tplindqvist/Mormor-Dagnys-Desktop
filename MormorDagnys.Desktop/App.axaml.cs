@@ -42,7 +42,7 @@ public partial class App : Application
         {
             desktop.MainWindow = new MainWindow
             {
-                DataContext = serviceProvider.GetRequiredService<MainViewModel>(),
+                DataContext = serviceProvider.GetRequiredService<MainViewModel>()
             };
         }
 
